@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a Chess Fight game</title>
+<meta name="robots" content="noindex">
+<style>
+  body { font-family: system-ui, Arial, sans-serif; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: linear-gradient(160deg, #0b1a2e, #14346b); color: #fff; text-align: center; }
+  .card { max-width: 420px; padding: 2rem 1.5rem; }
+  h1 { margin: 0 0 .4rem; font-size: 1.7rem; color: #f5b93c; }
+  p { line-height: 1.5; color: #d6e0f0; }
+  .code { display: inline-block; letter-spacing: .25em; font-size: 2rem; font-weight: 700; background: rgba(255,255,255,.12);
+          border-radius: 12px; padding: .5rem 1rem; margin: .6rem 0 1.4rem; }
+  a.btn { display: block; margin: .7rem 0; padding: 1rem; border-radius: 14px; font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+  a.open { background: #2fae60; color: #fff; }
+  a.store { background: #2e7ce0; color: #fff; }
+  small { color: #9fb0c6; display: block; margin-top: 1.4rem; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Chess Fight</h1>
+  <p id="msg">Your friend invited you to play chess.</p>
+  <div class="code" id="code" hidden></div>
+  <a class="btn open" id="open" href="#" hidden>Open in Chess Fight</a>
+  <a class="btn store" id="store" href="https://play.google.com/store/apps/details?id=com.devorbit.chessfight">Get Chess Fight on Google Play</a>
+  <small>Already installed? Tap the green button. New here? Install the game, then open it and your friend's room will be waiting.</small>
+</div>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var room = (params.get('room') || '').toUpperCase();
+  if (!/^[A-Z0-9]{4,12}$/.test(room)) { return; } // no valid code: just show the store button
+
+  var playUrl = 'https://play.google.com/store/apps/details?id=com.devorbit.chessfight&referrer=' + encodeURIComponent('room=' + room);
+  document.getElementById('store').href = playUrl;
+  document.getElementById('msg').textContent = 'Your friend invited you to a game. Room code:';
+  var codeEl = document.getElementById('code'); codeEl.textContent = room; codeEl.hidden = false;
+
+  var open = document.getElementById('open');
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  if (isAndroid) {
+    open.href = 'intent://join?room=' + room + '#Intent;scheme=chessfight;package=com.devorbit.chessfight;' +
+                'S.browser_fallback_url=' + encodeURIComponent(playUrl) + ';end';
+    open.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
